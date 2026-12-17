@@ -165,5 +165,6 @@ Case 3: 10 + 10
 
 # Output waveform 
 <img width="1577" height="936" alt="image" src="https://github.com/user-attachments/assets/4d6070cc-6aab-413c-b0a3-fa667edc7430" />
+
 # Conclusion
 The vending machine controller was successfully designed using a Moore FSM model. The simulation verified correct product dispensing and change return behavior for different coin inputs.
