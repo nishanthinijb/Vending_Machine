@@ -89,6 +89,68 @@ endmodule
 # Testbench
 ```
 
+module vending_machine_tb;
+
+reg clk, rst, coin5, coin10;
+wire dispense;
+wire [3:0] change;
+
+vending_machine uut(
+    .clk(clk),
+    .rst(rst),
+    .coin5(coin5),
+    .coin10(coin10),
+    .dispense(dispense),
+    .change(change)
+);
+
+// Clock generation
+always #5 clk = ~clk;
+
+initial
+begin
+    clk = 0;
+    rst = 1;
+    coin5 = 0;
+    coin10 = 0;
+
+    #12 rst = 0;
+
+    // Test 1: Insert Rs.5
+    #10 coin5 = 1;
+    #10 coin5 = 0;
+
+    // Insert Rs.10 (Total Rs.15)
+    #10 coin10 = 1;
+    #10 coin10 = 0;
+
+    // Test 2: Insert Rs.10
+    #20 coin10 = 1;
+    #10 coin10 = 0;
+
+    // Insert Rs.10 (Total Rs.20)
+    #10 coin10 = 1;
+    #10 coin10 = 0;
+
+    // Test 3: Insert Rs.5 + Rs.5 + Rs.5
+    #20 coin5 = 1;
+    #10 coin5 = 0;
+    #10 coin5 = 1;
+    #10 coin5 = 0;
+    #10 coin5 = 1;
+    #10 coin5 = 0;
+
+    #20 $finish;
+end
+
+initial
+begin
+    $monitor("Time=%0t | Coin5=%b | Coin10=%b | Dispense=%b | Change=%d",
+             $time, coin5, coin10, dispense, change);
+end
+
+endmodule
+
 ```
 Expected Waveform Behavior
 Case 1: 5 + 5 + 5
@@ -102,6 +164,6 @@ Case 3: 10 + 10
    change = 1
 
 # Output waveform 
-
+<img width="1577" height="936" alt="image" src="https://github.com/user-attachments/assets/4d6070cc-6aab-413c-b0a3-fa667edc7430" />
 # Conclusion
 The vending machine controller was successfully designed using a Moore FSM model. The simulation verified correct product dispensing and change return behavior for different coin inputs.
