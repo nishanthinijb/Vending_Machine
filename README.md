@@ -3,7 +3,7 @@
 # Aim
 To design and simulate a Vending Machine Controller using Verilog HDL, and verify its functionality using a testbench in Vivado.
 
-# Apparatus required:
+# Apparatus required: 
 Vivad0 
 
 # Problem Statement
